@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+{% endblock %}
+{% block content %}
+
+<div class="inicio-container">
+    <!-- Hero Section -->
+    <div class="hero fade-in">
+        <h1>Bienvenido al Banco Paolita</h1>
+        <p class="subtitulo">Tu simulador educativo de préstamos y finanzas 💼</p>
+        
+    </div>
+
+    <!-- Destacados -->
+    <div class="destacados fade-in">
+        <h2>✨ ¿Por qué elegirnos?</h2>
+        <div class="cards">
+            <div class="card slide-up">
+                <img src="{{ url_for('static', filename='images/seguro.png') }}" alt="Seguridad">
+                <h3>🔒 Seguridad</h3>
+                <p>Tu información está protegida con cifrado avanzado.</p>
+            </div>
+            <div class="card slide-up">
+                <img src="{{ url_for('static', filename='images/rapido.jpg') }}" alt="Rápido">
+                <h3>⚡ Rápido</h3>
+                <p>Obtén resultados en segundos sin papeleo.</p>
+            </div>
+            <div class="card slide-up">
+                <img src="{{ url_for('static', filename='images/educativo.jpg') }}" alt="Educativo">
+                <h3>🎓 Educativo</h3>
+                <p>Aprende sobre finanzas personales de forma interactiva.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Carrusel de Productos -->
+    <div class="carousel-section fade-in">
+        <h2>🌟 Nuestros Productos Destacados</h2>
+        <div class="carousel">
+            <div class="carousel-track">
+                <div class="carousel-slide">
+                    <img src="{{ url_for('static', filename='images/ahorros.jpg') }}" alt="Cuenta de Ahorros">
+                    <h3>💰 Cuenta de Ahorros</h3>
+                    <p>Tasas competitivas y sin comisiones.</p>
+                </div>
+                <div class="carousel-slide">
+                    <img src="{{ url_for('static', filename='images/hipoteca.jpg') }}" alt="Crédito Hipotecario">
+                    <h3>🏠 Crédito Hipotecario</h3>
+                    <p>Hasta 20 años para pagar tu vivienda.</p>
+                </div>
+                <div class="carousel-slide">
+                    <img src="{{ url_for('static', filename='images/tarjeta.jpg') }}" alt="Tarjeta de Crédito">
+                    <h3>💳 Tarjeta de Crédito</h3>
+                    <p>Puntos, beneficios y sin intereses.</p>
+                </div>
+                <div class="carousel-slide">
+                    <img src="{{ url_for('static', filename='images/inversiones.jpg') }}" alt="Inversiones">
+                    <h3>📈 Inversiones</h3>
+                    <p>Haz crecer tu dinero con fondos seguros.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Estadísticas Animadas -->
+    <div class="stats fade-in">
+        <h2>📊 Algunos números</h2>
+        <div class="stat-cards">
+            <div class="stat-card">
+                <div class="stat-number" data-target="15000">0</div>
+                <div class="stat-label">Simulaciones realizadas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" data-target="98">0</div>
+                <div class="stat-label">% Satisfacción</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" data-target="50">0</div>
+                <div class="stat-label">Asesores disponibles</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta fade-in">
+        <h2>¿Listo para planificar tu futuro financiero?</h2>
+        <p>Descubre cuánto puedes pedir prestado y cómo pagar sin estrés.</p>
+        <a href="/prestamo" class="btn-secondary">Iniciar Simulación</a>
+    </div>
+</div>
+
+<!-- Script para animar estadísticas -->
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Animar estadísticas
+        const statNumbers = document.querySelectorAll('.stat-number');
+        statNumbers.forEach(stat => {
+            const target = parseInt(stat.getAttribute('data-target'));
+            let count = 0;
+            const increment = target / 50; // Velocidad de animación
+            const timer = setInterval(() => {
+                count += increment;
+                if (count >= target) {
+                    count = target;
+                    clearInterval(timer);
+                }
+                stat.textContent = Math.floor(count);
+            }, 30);
+        });
+
+        // Animar elementos al hacer scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in, .slide-up').forEach(el => {
+            observer.observe(el);
+        });
+    });
+</script>
+
+{% endblock %}
